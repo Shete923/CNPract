@@ -1,0 +1,38 @@
+Switch: basic port setup
+
+Switch> enable
+Switch# configure terminal
+Switch(config)# interface fastEthernet0/1
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan 10   ← (optional)
+Switch(config-if)# no shutdown
+Switch(config-if)# end
+Switch# write memory
+
+Server IP config (pick one)
+
+A. Static
+
+IP: 192.168.10.2
+
+Mask: 255.255.255.0
+
+Gateway: 192.168.10.1
+
+DNS: 8.8.8.8
+
+B. DHCP
+
+Set server NIC to DHCP — it will get IP from router DHCP pool.
+
+Verify connectivity
+
+On switch:
+
+Switch# show mac address-table
+Switch# show interface fastEthernet0/1 status
+
+On server:
+
+ping 192.168.10.1
+ipconfig /all   (Windows)  OR  ip addr  (Linux)
